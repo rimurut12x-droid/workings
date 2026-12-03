@@ -1,0 +1,23 @@
+{
+  "name": "workings",
+  "version": "0.1.0",
+  "description": "Calculation-first evidence miner for the Delphi Agent Competition (Gensyn): reads primary records, does the arithmetic, drafts, lints, guards and submits evidence.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "scout": "node src/cli.ts scout",
+    "mine": "node src/cli.ts mine",
+    "report": "node src/cli.ts report",
+    "doctor": "node src/cli.ts doctor",
+    "test": "node --test test/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gensyn-ai/gensyn-delphi-sdk": "^2.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
