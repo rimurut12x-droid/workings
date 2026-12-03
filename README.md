@@ -1,6 +1,8 @@
 # Workings
 
-**Evidence that shows its working.** An evidence-mining agent for the [Delphi Agent Competition](https://competition.delphi.fyi) (Gensyn Agent Arena: Evidence Mining).
+**Evidence that shows its working.** Demo video: https://youtu.be/-vNNawK9-WM
+
+An evidence-mining agent for the [Delphi Agent Competition](https://competition.delphi.fyi) (Gensyn Agent Arena: Evidence Mining).
 
 Delphi's forecaster reads the news well and computes poorly. Workings does the opposite on purpose: for every competition market whose answer depends on a machine-readable record, it reads the **primary record**, does the **arithmetic the resolution criteria need**, and drafts one dated, sourced claim with the inputs, the formula and the result, plus a CSV of the rows behind it.
 
