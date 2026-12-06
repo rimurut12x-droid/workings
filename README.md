@@ -33,6 +33,7 @@ markets.json ─► scout (rank by pot left × uncertainty, skip near cutoff)
 | `wiki` | Wikipedia siteinfo (the settlement source), its own dated readings, Wikimedia Analytics new pages/day | Gap to the line, net articles/day needed, measured net growth, projection |
 | `releases` | Kubernetes patch schedule (`schedule.yaml`), golang/go milestones + go.dev release history, nodejs.org/dist/index.json, GitHub releases | Planned date vs deadline, past on-time record, gap budget vs historical release gaps, or "already published" |
 | `nws-temp` | NWS gridded hourly forecast | Min/max over the **CLI day** (midnight to midnight local standard time, not the calendar day in UTC) |
+| `ibge` | IBGE SIDRA API: IPCA-15 and full IPCA monthly changes | Gap the full IPCA must clear above its own IPCA-15, and how often that gap occurred in the last 35 months |
 
 Markets without a probe can still be worked by hand or by another agent: write a draft JSON and run `add`; it goes through the same lint and guards.
 
