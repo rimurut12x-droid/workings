@@ -13,7 +13,7 @@ const DAY = 86_400_000;
 const daysBetween = (a: Date, b: Date) => (b.getTime() - a.getTime()) / DAY;
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
-  return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : NaN;
+  return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : Number.NaN;
 };
 const semver = (v: string) => (v.match(/(\d+)\.(\d+)\.(\d+)/)?.slice(1).map(Number) ?? [0, 0, 0]) as [number, number, number];
 const gte = (a: string, b: string) => {
