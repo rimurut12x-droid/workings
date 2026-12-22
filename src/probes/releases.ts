@@ -206,8 +206,8 @@ export const releases: Probe = {
       return golang(m, now, v[1], d ? new Date(`${d[1]}T${d[2]}:00Z`) : deadline);
     }
     if ((v = q.match(/Node\.js v?(\d+\.\d+\.\d+)/i))) return nodejs(m, now, v[1], deadline);
-    if ((v = q.match(/([\w-]+\/[\w.-]+) publish a GitHub release tagged ([a-z-]*?v?)(\d+\.\d+\.\d+)/i))) {
-      return githubReleases(m, now, v[1], v[2], v[3], deadline);
+    if ((v = q.match(/([\w-]+\/[\w.-]+) publish a GitHub release tagged ([a-z-]*?)(v?)(\d+\.\d+\.\d+)/i))) {
+      return githubReleases(m, now, v[1], v[2] + v[3], v[4], deadline);
     }
     return [];
   },
