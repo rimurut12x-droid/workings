@@ -195,7 +195,7 @@ function deadlineOf(m: Market): Date {
 export const releases: Probe = {
   name: "releases",
   reads: "Kubernetes patch schedule, Go milestones + release history, Node.js dist index, GitHub releases",
-  matches: (m) => m.category === "releases_standards" || /\b(release|GitHub release)\b/i.test(m.question) && /v?\d+\.\d+\.\d+/.test(m.question),
+  matches: (m) => m.category === "releases_standards" || /\b(?:GitHub )?release\b/i.test(m.question) && /v?\d+\.\d+\.\d+/.test(m.question),
   async run(m: Market, now: Date): Promise<Draft[]> {
     const q = m.question;
     const deadline = deadlineOf(m);
