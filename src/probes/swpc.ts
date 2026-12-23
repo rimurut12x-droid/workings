@@ -24,7 +24,7 @@ export function parseThreeDay(text: string): { issued: string; bins: Bin[] } {
     return Date.UTC(year, MON[mon], Number(d));
   });
   const bins: Bin[] = [];
-  const re = /^(\d{2})-(\d{2})UT\s+(.+)$/gm;
+  const re = /^(\d{2})-(\d{2})UT\s+([\d.]+(?:\s+[\d.]+(?:\s*\([^)]*\))?)*)$/gm;
   for (const row of text.matchAll(re)) {
     const startH = Number(row[1]);
     const vals = [...row[3].matchAll(/(\d+\.\d+)/g)].map((v) => Number(v[1]));
