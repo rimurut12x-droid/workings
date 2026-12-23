@@ -32,7 +32,7 @@ export const ibge: Probe = {
     const anchor = mid.get(period);
     if (anchor === undefined) return [];
 
-    const pairs = [...full.keys()].filter((p) => mid.has(p)).sort().map((p) => ({ p, ipca: full.get(p)!, ip15: mid.get(p)!, diff: round(full.get(p)! - mid.get(p)!, 2) }));
+    const pairs = [...full.keys()].filter((p) => mid.has(p)).sort((a, b) => a.localeCompare(b)).map((p) => ({ p, ipca: full.get(p)!, ip15: mid.get(p)!, diff: round(full.get(p)! - mid.get(p)!, 2) }));
     const need = round(th.value - anchor, 2);
     const hits = pairs.filter((x) => x.diff >= need);
     const lastFull = [...full.keys()].sort().pop()!;
