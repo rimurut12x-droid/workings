@@ -61,7 +61,7 @@ export type Comparator = "below" | "above" | "at_least" | "at_most";
 /** "below 85 cm", "≥17.5 ft", "5.00 or higher", "at least 50.0%" -> comparator and threshold. */
 export function parseThreshold(q: string): { cmp: Comparator; value: number } | null {
   const pats: [RegExp, Comparator][] = [
-    [/(?:≥|>=|at least)\s*([\d,]+(?:\.\d+)?)/i, "at_least"],
+    [/(?:≥|>=|at least)\s*(\d[\d,]*(?:\.\d+)?)/i, "at_least"],
     [/([\d,]+(?:\.\d+)?)\s*(?:°F\s*)?or higher/i, "at_least"],
     [/(?:>|above|more than)\s*([\d,]+(?:\.\d+)?)/i, "above"],
     [/(?:<|below|under)\s*([\d,]+(?:\.\d+)?)/i, "below"],
