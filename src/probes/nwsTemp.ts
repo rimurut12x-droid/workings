@@ -40,7 +40,7 @@ export const nwsTemp: Probe = {
       }
     }
     if (!hours.length) return [];
-    const pick = hours.reduce((a, b) => (isMin ? (b.f < a.f ? b : a) : b.f > a.f ? b : a));
+    const pick = hours.reduce((a, b) => (isMin ? (b.f < a.f ? b : a) : b.f > a.f ? b : a), hours[0]);
     const covered = round(hours.length, 0);
     const value = Math.round(pick.f);
     const leans = sideFor(th.cmp === "at_least" ? value >= th.value : th.cmp === "below" ? value < th.value : value > th.value);

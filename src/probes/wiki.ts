@@ -39,16 +39,16 @@ export const wiki: Probe = {
       `https://wikimedia.org/api/rest_v1/metrics/edited-pages/new/${lang}.wikipedia.org/all-editor-types/content/daily/${fmt(start)}/${fmt(end)}`,
     ).catch(() => null);
     const daily = aqs?.items[0]?.results ?? [];
-    const grossPerDay = daily.length ? daily.reduce((s, r) => s + r.new_pages, 0) / daily.length : NaN;
+    const grossPerDay = daily.length ? daily.reduce((s, r) => s + r.new_pages, 0) / daily.length : Number.NaN;
 
     const snaps = snapshots(lang, now, articles);
     const first = snaps.find((s) => (now.getTime() - Date.parse(s.at)) / 3_600_000 >= 6) ?? null;
-    const netPerDay = first ? ((articles - first.articles) / (now.getTime() - Date.parse(first.at))) * 86_400_000 : NaN;
+    const netPerDay = first ? ((articles - first.articles) / (now.getTime() - Date.parse(first.at))) * 86_400_000 : Number.NaN;
 
     const daysLeft = (target.getTime() - now.getTime()) / 86_400_000;
     const gap = th.value - articles;
     const needPerDay = gap / daysLeft;
-    const projected = Number.isNaN(netPerDay) ? NaN : articles + netPerDay * daysLeft;
+    const projected = Number.isNaN(netPerDay) ? Number.NaN : articles + netPerDay * daysLeft;
     const leans = Number.isNaN(projected) ? sideFor(grossPerDay * 0.6 >= needPerDay) : sideFor(projected >= th.value);
 
     const working = [
