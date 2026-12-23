@@ -52,7 +52,7 @@ async function kubernetes(m: Market, now: Date, version: string, deadline: Date)
   const delays: number[] = [];
   for (const p of prev.filter((p) => p.v !== version)) {
     const pub = published.get(p.v);
-    const late = pub ? round(daysBetween(new Date(`${p.target}T00:00:00Z`), new Date(pub)), 1) : NaN;
+    const late = pub ? round(daysBetween(new Date(`${p.target}T00:00:00Z`), new Date(pub)), 1) : Number.NaN;
     if (!Number.isNaN(late)) delays.push(late);
     rows.push([p.v, p.target, pub ?? "not found", Number.isNaN(late) ? "" : late]);
   }
